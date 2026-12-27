@@ -1,0 +1,2282 @@
+[
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j01",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Senior Software Engineer\",\n  \"years_experience_required\": 5\n}\n```",
+    "parsed_extraction": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "input_tokens": 80,
+    "output_tokens": 34,
+    "cost_usd": 3.24e-05,
+    "latency_s": 2.454832162000457,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5, \"notes\": \"clean — clear company + role + years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields in the candidate extraction match the original job posting and the official golden reference. The company is correctly identified as 'Acme Corp', the role as 'Senior Software Engineer', and the years of experience required as 5. There is no fabrication of information.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields in the candidate extraction match the original job posting and the official golden reference. The company is correctly identified as 'Acme Corp', the role as 'Senior Software Engineer', and the years of experience required as 5. There is no fabrication of information.\"\n}\n```",
+    "judge_input_tokens": 388,
+    "judge_output_tokens": 73,
+    "judge_cost_usd": 0.0017,
+    "judge_latency_s": 2.059137972999906,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j02",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Northwind Ltd.\",\n  \"role\": \"Data Analyst\",\n  \"years_experience_required\": 2\n}\n```",
+    "parsed_extraction": {
+      "company": "Northwind Ltd.",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "input_tokens": 80,
+    "output_tokens": 33,
+    "cost_usd": 3.18e-05,
+    "latency_s": 1.4828017950003414,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": false,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 2,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2, \"notes\": \"clean — preferred used but still a stated minimum\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Northwind Ltd.\", \"role\": \"Data Analyst\", \"years_experience_required\": 2}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Northwind Ltd.' matches the original job posting, the role 'Data Analyst' is accurately extracted, and the years of experience required is correctly identified as 2 years, which aligns with the preferred minimum stated in the job posting.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Northwind Ltd.' matches the original job posting, the role 'Data Analyst' is accurately extracted, and the years of experience required is correctly identified as 2 years, which aligns with the preferred minimum stated in the job posting.\"\n}",
+    "judge_input_tokens": 387,
+    "judge_output_tokens": 71,
+    "judge_cost_usd": 0.0016775,
+    "judge_latency_s": 1.699413406000076,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j03",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Globex International\",\n  \"role\": \"Product Manager - Growth\",\n  \"years_experience_required\": 4\n}\n```",
+    "parsed_extraction": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "input_tokens": 85,
+    "output_tokens": 35,
+    "cost_usd": 3.375e-05,
+    "latency_s": 1.6570277710015944,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4, \"notes\": \"clean — 'at least 4 years'\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Globex International', the role is accurately extracted as 'Product Manager - Growth', and the years of experience required is correctly noted as 4, matching the original job posting and the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Globex International', the role is accurately extracted as 'Product Manager - Growth', and the years of experience required is correctly noted as 4, matching the original job posting and the golden reference.\"\n}\n```",
+    "judge_input_tokens": 396,
+    "judge_output_tokens": 71,
+    "judge_cost_usd": 0.0017,
+    "judge_latency_s": 1.7852752510002574,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j04",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Initech\",\n  \"role\": \"Lead DevOps Engineer\",\n  \"years_experience_required\": 6\n}\n```",
+    "parsed_extraction": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "input_tokens": 86,
+    "output_tokens": 34,
+    "cost_usd": 3.3299999999999996e-05,
+    "latency_s": 1.413945178999711,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6, \"notes\": \"slightly fuzzy — 'around 6 years' — accept 6\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, which aligns with the golden reference's acceptance of 'around 6 years'.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, which aligns with the golden reference's acceptance of 'around 6 years'.\"\n}\n```",
+    "judge_input_tokens": 400,
+    "judge_output_tokens": 76,
+    "judge_cost_usd": 0.00176,
+    "judge_latency_s": 1.701966411000285,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j05",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Hooli\",\n  \"role\": \"Junior Frontend Developer\",\n  \"years_experience_required\": 0\n}\n```",
+    "parsed_extraction": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": 0
+    },
+    "input_tokens": 83,
+    "output_tokens": 34,
+    "cost_usd": 3.284999999999999e-05,
+    "latency_s": 1.5207218769992323,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0, \"notes\": \"edge — fresh grads OK = 0 years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, matching the job posting's indication that no prior experience is required.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, matching the job posting's indication that no prior experience is required.\"\n}\n```",
+    "judge_input_tokens": 392,
+    "judge_output_tokens": 73,
+    "judge_cost_usd": 0.00171,
+    "judge_latency_s": 1.8609898700001395,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j06",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Pied Piper Inc.\",\n  \"role\": \"Senior ML Engineer\",\n  \"years_experience_required\": 7\n}\n```",
+    "parsed_extraction": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "input_tokens": 87,
+    "output_tokens": 35,
+    "cost_usd": 3.4049999999999994e-05,
+    "latency_s": 1.7830197249986668,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7, \"notes\": \"fuzzy — '7+ years' typically taken as 7; exceptional candidates clause is colour text\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is accurately identified as 'Pied Piper Inc.', the role is correctly extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is accurately identified as 'Pied Piper Inc.', the role is correctly extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference.\"\n}\n```",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 67,
+    "judge_cost_usd": 0.0016925,
+    "judge_latency_s": 1.6007220569999845,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j07",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Soylent Industries\",\n  \"role\": \"Engineering Manager\",\n  \"years_experience_required\": 3\n}\n```",
+    "parsed_extraction": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "input_tokens": 84,
+    "output_tokens": 33,
+    "cost_usd": 3.24e-05,
+    "latency_s": 1.3229246650007553,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3, \"notes\": \"spelled-out number — 'about three years' → 3\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the spelled-out number in the job posting.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the spelled-out number in the job posting.\"\n}\n```",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 70,
+    "judge_cost_usd": 0.0016875,
+    "judge_latency_s": 1.424387026000204,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j08",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Wonka Confectionery Ltd.\",\n  \"role\": \"Senior UX Researcher\",\n  \"years_experience_required\": 5\n}\n```",
+    "parsed_extraction": {
+      "company": "Wonka Confectionery Ltd.",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "input_tokens": 78,
+    "output_tokens": 38,
+    "cost_usd": 3.45e-05,
+    "latency_s": 1.4656672119999712,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": false,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 2,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5, \"notes\": \"clean — 'five years' → 5\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Wonka Confectionery Ltd.\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Wonka Confectionery Ltd.' matches the original job posting, the role 'Senior UX Researcher' is accurately extracted, and the years of experience required is correctly converted from 'five years' to '5'. There is no fabricated information.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Wonka Confectionery Ltd.' matches the original job posting, the role 'Senior UX Researcher' is accurately extracted, and the years of experience required is correctly converted from 'five years' to '5'. There is no fabricated information.\"\n}",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 74,
+    "judge_cost_usd": 0.0017275,
+    "judge_latency_s": 1.5373166250001304,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j09",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Stark Industries\",\n  \"role\": \"Cybersecurity Analyst\",\n  \"years_experience_required\": 3\n}\n```",
+    "parsed_extraction": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "input_tokens": 83,
+    "output_tokens": 34,
+    "cost_usd": 3.284999999999999e-05,
+    "latency_s": 1.2069049929996254,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3, \"notes\": \"range 3-5 — take the minimum, 3. Accept 3 or 'between 3 and 5'.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly interpreted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly interpreted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.\"\n}\n```",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 78,
+    "judge_cost_usd": 0.0018025,
+    "judge_latency_s": 1.6574299529997916,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j10",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Cyberdyne Systems\",\n  \"role\": \"AI/ML Research Scientist\",\n  \"years_experience_required\": null\n}\n```",
+    "parsed_extraction": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "input_tokens": 90,
+    "output_tokens": 36,
+    "cost_usd": 3.509999999999999e-05,
+    "latency_s": 1.3431089780006005,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null, \"notes\": \"edge — no years stated. Correct answer: null. Penalise if model fabricates a number.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company and role match the original job posting and the golden reference. The years_experience_required field correctly reflects the absence of a specific requirement, aligning with the golden reference's indication of 'null'. No information has been fabricated.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company and role match the original job posting and the golden reference. The years_experience_required field correctly reflects the absence of a specific requirement, aligning with the golden reference's indication of 'null'. No information has been fabricated.\"\n}\n```",
+    "judge_input_tokens": 414,
+    "judge_output_tokens": 71,
+    "judge_cost_usd": 0.001745,
+    "judge_latency_s": 1.687280955999995,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j01",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5}",
+    "parsed_extraction": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "input_tokens": 239,
+    "output_tokens": 25,
+    "cost_usd": 5.085e-05,
+    "latency_s": 1.2115843720002886,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5, \"notes\": \"clean — clear company + role + years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields in the candidate extraction match the original job posting and the official golden reference. The company is correctly identified as 'Acme Corp', the role as 'Senior Software Engineer', and the years of experience required as 5. There is no fabricated information, and the extraction is accurate and complete.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields in the candidate extraction match the original job posting and the official golden reference. The company is correctly identified as 'Acme Corp', the role as 'Senior Software Engineer', and the years of experience required as 5. There is no fabricated information, and the extraction is accurate and complete.\"\n}\n```",
+    "judge_input_tokens": 388,
+    "judge_output_tokens": 80,
+    "judge_cost_usd": 0.00177,
+    "judge_latency_s": 1.4646413399996163,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j02",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2}",
+    "parsed_extraction": {
+      "company": "Northwind Ltd",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "input_tokens": 239,
+    "output_tokens": 24,
+    "cost_usd": 5.025e-05,
+    "latency_s": 1.504244068000844,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2, \"notes\": \"clean — preferred used but still a stated minimum\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Northwind Ltd', the role is accurately extracted as 'Data Analyst', and the years of experience required is correctly noted as 2, matching the preferred minimum stated in the job posting.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Northwind Ltd', the role is accurately extracted as 'Data Analyst', and the years of experience required is correctly noted as 2, matching the preferred minimum stated in the job posting.\"\n}\n```",
+    "judge_input_tokens": 387,
+    "judge_output_tokens": 69,
+    "judge_cost_usd": 0.0016575,
+    "judge_latency_s": 1.6210159639999802,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j03",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4}",
+    "parsed_extraction": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "input_tokens": 244,
+    "output_tokens": 26,
+    "cost_usd": 5.22e-05,
+    "latency_s": 1.2496825979997084,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4, \"notes\": \"clean — 'at least 4 years'\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Globex International', the role 'Product Manager - Growth', and the years of experience required '4' match the original job posting and the official golden reference. No information has been fabricated.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Globex International', the role 'Product Manager - Growth', and the years of experience required '4' match the original job posting and the official golden reference. No information has been fabricated.\"\n}\n```",
+    "judge_input_tokens": 396,
+    "judge_output_tokens": 67,
+    "judge_cost_usd": 0.00166,
+    "judge_latency_s": 1.6259653299998718,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j04",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6}",
+    "parsed_extraction": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "input_tokens": 245,
+    "output_tokens": 25,
+    "cost_usd": 5.175e-05,
+    "latency_s": 1.4726536349990056,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6, \"notes\": \"slightly fuzzy — 'around 6 years' — accept 6\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, which aligns with the golden reference's acceptance of 'around 6 years'.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, which aligns with the golden reference's acceptance of 'around 6 years'.\"\n}\n```",
+    "judge_input_tokens": 400,
+    "judge_output_tokens": 76,
+    "judge_cost_usd": 0.00176,
+    "judge_latency_s": 1.6549315279999064,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j05",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0}",
+    "parsed_extraction": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": 0
+    },
+    "input_tokens": 242,
+    "output_tokens": 25,
+    "cost_usd": 5.13e-05,
+    "latency_s": 1.304620482998871,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0, \"notes\": \"edge — fresh grads OK = 0 years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, aligning with the job posting's indication that fresh graduates are welcome and no prior experience is required.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, aligning with the job posting's indication that fresh graduates are welcome and no prior experience is required.\"\n}\n```",
+    "judge_input_tokens": 392,
+    "judge_output_tokens": 79,
+    "judge_cost_usd": 0.00177,
+    "judge_latency_s": 1.93624471000021,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j06",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7}",
+    "parsed_extraction": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "input_tokens": 246,
+    "output_tokens": 26,
+    "cost_usd": 5.25e-05,
+    "latency_s": 1.2105635649986652,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7, \"notes\": \"fuzzy — '7+ years' typically taken as 7; exceptional candidates clause is colour text\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Pied Piper Inc.', the role is accurately extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Pied Piper Inc.', the role is accurately extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference.\"\n}\n```",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 67,
+    "judge_cost_usd": 0.0016925,
+    "judge_latency_s": 1.3324650479999036,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j07",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3}",
+    "parsed_extraction": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "input_tokens": 243,
+    "output_tokens": 24,
+    "cost_usd": 5.0849999999999996e-05,
+    "latency_s": 1.267654721999861,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3, \"notes\": \"spelled-out number — 'about three years' → 3\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the spelled-out number in the job posting.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the spelled-out number in the job posting.\"\n}\n```",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 70,
+    "judge_cost_usd": 0.0016875,
+    "judge_latency_s": 1.712238773000081,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j08",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5}",
+    "parsed_extraction": {
+      "company": "Wonka Confectionery Ltd",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "input_tokens": 237,
+    "output_tokens": 29,
+    "cost_usd": 5.294999999999999e-05,
+    "latency_s": 1.3537549680004304,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5, \"notes\": \"clean — 'five years' → 5\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Wonka Confectionery Ltd', the role 'Senior UX Researcher', and the years of experience required '5' match the original job posting and the official golden reference. No information has been fabricated.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Wonka Confectionery Ltd', the role 'Senior UX Researcher', and the years of experience required '5' match the original job posting and the official golden reference. No information has been fabricated.\"\n}\n```",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 70,
+    "judge_cost_usd": 0.0016875,
+    "judge_latency_s": 1.5744345999996767,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j09",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3}",
+    "parsed_extraction": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "input_tokens": 242,
+    "output_tokens": 25,
+    "cost_usd": 5.13e-05,
+    "latency_s": 1.284738305999781,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3, \"notes\": \"range 3-5 — take the minimum, 3. Accept 3 or 'between 3 and 5'.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly noted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly noted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.\"\n}",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 74,
+    "judge_cost_usd": 0.0017625,
+    "judge_latency_s": 1.4110843570001634,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j10",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Extract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\n\nExample 1:\nJob posting: Orion Labs is hiring a Backend Engineer with 3 to 5 years of software development experience.\n\nExpected JSON:\n{\"company\": \"Orion Labs\", \"role\": \"Backend Engineer\", \"years_experience_required\": 3}\n\nExample 2:\nJob posting: BluePeak Technologies seeks a Graduate Developer. No previous work experience is required.\n\nExpected JSON:\n{\"company\": \"BluePeak Technologies\", \"role\": \"Graduate Developer\", \"years_experience_required\": 0}\n\nExample 3:\nJob posting: Maple Digital is hiring a Cloud Architect. Candidates should demonstrate cloud expertise. No specific number of years is stated.\n\nExpected JSON:\n{\"company\": \"Maple Digital\", \"role\": \"Cloud Architect\", \"years_experience_required\": null}\n\n\nJob posting:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact.\n\nJSON:"
+      }
+    ],
+    "raw_response": "{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null}",
+    "parsed_extraction": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "input_tokens": 249,
+    "output_tokens": 27,
+    "cost_usd": 5.3549999999999994e-05,
+    "latency_s": 1.2857773510004336,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null, \"notes\": \"edge — no years stated. Correct answer: null. Penalise if model fabricates a number.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company and role match the original job posting and the golden reference. The years_experience_required field correctly reflects the absence of a specific requirement, aligning with the golden reference's indication of null.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company and role match the original job posting and the golden reference. The years_experience_required field correctly reflects the absence of a specific requirement, aligning with the golden reference's indication of null.\"\n}\n```",
+    "judge_input_tokens": 414,
+    "judge_output_tokens": 64,
+    "judge_cost_usd": 0.001675,
+    "judge_latency_s": 4.9415077410003505,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j01",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Acme Corp\",\n    \"role\": \"Senior Software Engineer\",\n    \"years_experience_required\": 5\n}",
+    "parsed_extraction": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "input_tokens": 286,
+    "output_tokens": 30,
+    "cost_usd": 6.0899999999999996e-05,
+    "latency_s": 1.4878642929998023,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5, \"notes\": \"clean — clear company + role + years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is 'Acme Corp', the role is 'Senior Software Engineer', and the years of experience required is correctly identified as 5. The extraction matches the official golden reference perfectly.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is 'Acme Corp', the role is 'Senior Software Engineer', and the years of experience required is correctly identified as 5. The extraction matches the official golden reference perfectly.\"\n}\n```",
+    "judge_input_tokens": 388,
+    "judge_output_tokens": 63,
+    "judge_cost_usd": 0.0016,
+    "judge_latency_s": 1.5719907290003903,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j02",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Northwind Ltd.\",\n    \"role\": \"Data Analyst\",\n    \"years_experience_required\": 2\n}",
+    "parsed_extraction": {
+      "company": "Northwind Ltd.",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "input_tokens": 286,
+    "output_tokens": 29,
+    "cost_usd": 6.0299999999999995e-05,
+    "latency_s": 1.3440415739987657,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": false,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 2,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2, \"notes\": \"clean — preferred used but still a stated minimum\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Northwind Ltd.\", \"role\": \"Data Analyst\", \"years_experience_required\": 2}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Northwind Ltd.' matches the original job posting, the role 'Data Analyst' is accurately extracted, and the years of experience required is correctly identified as 2 years, which aligns with the preferred minimum stated in the job posting.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Northwind Ltd.' matches the original job posting, the role 'Data Analyst' is accurately extracted, and the years of experience required is correctly identified as 2 years, which aligns with the preferred minimum stated in the job posting.\"\n}",
+    "judge_input_tokens": 387,
+    "judge_output_tokens": 71,
+    "judge_cost_usd": 0.0016775,
+    "judge_latency_s": 2.0067497390000426,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j03",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Globex International\",\n    \"role\": \"Product Manager - Growth\",\n    \"years_experience_required\": 4\n}",
+    "parsed_extraction": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "input_tokens": 291,
+    "output_tokens": 31,
+    "cost_usd": 6.225e-05,
+    "latency_s": 1.4449691520003398,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4, \"notes\": \"clean — 'at least 4 years'\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Globex International', the role is accurately extracted as 'Product Manager - Growth', and the years of experience required is correctly noted as 4, matching the original job posting and the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Globex International', the role is accurately extracted as 'Product Manager - Growth', and the years of experience required is correctly noted as 4, matching the original job posting and the golden reference.\"\n}\n```",
+    "judge_input_tokens": 396,
+    "judge_output_tokens": 71,
+    "judge_cost_usd": 0.0017,
+    "judge_latency_s": 1.8199736669998856,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j04",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Initech\",\n    \"role\": \"Lead DevOps Engineer\",\n    \"years_experience_required\": 6\n}",
+    "parsed_extraction": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "input_tokens": 292,
+    "output_tokens": 30,
+    "cost_usd": 6.18e-05,
+    "latency_s": 1.5790605669990327,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6, \"notes\": \"slightly fuzzy — 'around 6 years' — accept 6\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, matching the golden reference and the original job posting's description of 'around 6 years'.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, matching the golden reference and the original job posting's description of 'around 6 years'.\"\n}\n```",
+    "judge_input_tokens": 400,
+    "judge_output_tokens": 79,
+    "judge_cost_usd": 0.00179,
+    "judge_latency_s": 1.716404206000334,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j05",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Hooli\",\n    \"role\": \"Junior Frontend Developer\",\n    \"years_experience_required\": 0\n}",
+    "parsed_extraction": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": 0
+    },
+    "input_tokens": 289,
+    "output_tokens": 30,
+    "cost_usd": 6.135e-05,
+    "latency_s": 1.3624193769992416,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0, \"notes\": \"edge — fresh grads OK = 0 years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, aligning with the job posting's indication that fresh graduates are welcome and no prior experience is required.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, aligning with the job posting's indication that fresh graduates are welcome and no prior experience is required.\"\n}\n```",
+    "judge_input_tokens": 392,
+    "judge_output_tokens": 79,
+    "judge_cost_usd": 0.00177,
+    "judge_latency_s": 3.235850679000123,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j06",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Pied Piper Inc.\",\n    \"role\": \"Senior ML Engineer\",\n    \"years_experience_required\": 7\n}",
+    "parsed_extraction": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "input_tokens": 293,
+    "output_tokens": 31,
+    "cost_usd": 6.255e-05,
+    "latency_s": 1.3592953679999482,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7, \"notes\": \"fuzzy — '7+ years' typically taken as 7; exceptional candidates clause is colour text\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is accurately identified as 'Pied Piper Inc.', the role is correctly extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference's interpretation of '7+ years'.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is accurately identified as 'Pied Piper Inc.', the role is correctly extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference's interpretation of '7+ years'.\"\n}\n```",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 75,
+    "judge_cost_usd": 0.0017725,
+    "judge_latency_s": 1.692570261000128,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j07",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Soylent Industries\",\n    \"role\": \"Engineering Manager\",\n    \"years_experience_required\": 3\n}",
+    "parsed_extraction": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "input_tokens": 290,
+    "output_tokens": 29,
+    "cost_usd": 6.0899999999999996e-05,
+    "latency_s": 1.3277235459991061,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3, \"notes\": \"spelled-out number — 'about three years' → 3\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields in the candidate extraction match the official golden reference. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the spelled-out number in the job posting. No information is fabricated.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields in the candidate extraction match the official golden reference. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the spelled-out number in the job posting. No information is fabricated.\"\n}",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 78,
+    "judge_cost_usd": 0.0017675,
+    "judge_latency_s": 1.5614339080002537,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j08",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Wonka Confectionery Ltd.\",\n    \"role\": \"Senior UX Researcher\",\n    \"years_experience_required\": 5\n}",
+    "parsed_extraction": {
+      "company": "Wonka Confectionery Ltd.",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "input_tokens": 284,
+    "output_tokens": 34,
+    "cost_usd": 6.3e-05,
+    "latency_s": 1.3823753600008786,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": false,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 2,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5, \"notes\": \"clean — 'five years' → 5\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Wonka Confectionery Ltd.\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Wonka Confectionery Ltd.' matches the original job posting, the role 'Senior UX Researcher' is accurately extracted, and the years of experience required is correctly converted from 'five years' to '5'. There is no fabricated information.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Wonka Confectionery Ltd.' matches the original job posting, the role 'Senior UX Researcher' is accurately extracted, and the years of experience required is correctly converted from 'five years' to '5'. There is no fabricated information.\"\n}",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 74,
+    "judge_cost_usd": 0.0017275,
+    "judge_latency_s": 1.6147043630003282,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j09",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Stark Industries\",\n    \"role\": \"Cybersecurity Analyst\",\n    \"years_experience_required\": 3\n}",
+    "parsed_extraction": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "input_tokens": 289,
+    "output_tokens": 30,
+    "cost_usd": 6.135e-05,
+    "latency_s": 1.311783249000655,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3, \"notes\": \"range 3-5 — take the minimum, 3. Accept 3 or 'between 3 and 5'.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly noted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly noted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.\"\n}",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 74,
+    "judge_cost_usd": 0.0017625,
+    "judge_latency_s": 1.6202804579997974,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j10",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "\nROLE: You are an expert recruiter specialising in accurate job posting information extraction.\n\nTASK:\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nRULES:\n- Use only information from the job posting.\n- Preserve the stated company and job title.\n- Extract the minimum stated years of experience.\n- Convert numbers written as words into integers.\n- Return 0 when no experience is explicitly required.\n- Return null when experience is not specified.\n- Do not invent missing information.\n\nOUTPUT JSON SCHEMA:\n{\n    \"type\": \"object\",\n    \"properties\": {\n        \"company\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"role\": {\n            \"type\": [\"string\", \"null\"]\n        },\n        \"years_experience_required\": {\n            \"type\": [\"integer\", \"null\"],\n            \"minimum\": 0\n        }\n    },\n    \"required\": [\n        \"company\",\n        \"role\",\n        \"years_experience_required\"\n    ],\n    \"additionalProperties\": false\n}\n\nReturn only the extracted JSON object.\n"
+      },
+      {
+        "role": "user",
+        "content": "Job posting:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact."
+      }
+    ],
+    "raw_response": "{\n    \"company\": \"Cyberdyne Systems\",\n    \"role\": \"AI/ML Research Scientist\",\n    \"years_experience_required\": null\n}",
+    "parsed_extraction": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "input_tokens": 296,
+    "output_tokens": 32,
+    "cost_usd": 6.36e-05,
+    "latency_s": 1.3965594119999878,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null, \"notes\": \"edge — no years stated. Correct answer: null. Penalise if model fabricates a number.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company and role match the original job posting and the golden reference. The years_experience_required field correctly reflects the absence of a specific requirement, aligning with the golden reference's indication of 'null'. No information has been fabricated.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company and role match the original job posting and the golden reference. The years_experience_required field correctly reflects the absence of a specific requirement, aligning with the golden reference's indication of 'null'. No information has been fabricated.\"\n}\n```",
+    "judge_input_tokens": 414,
+    "judge_output_tokens": 71,
+    "judge_cost_usd": 0.001745,
+    "judge_latency_s": 1.5080639040002097,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j01",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Senior Software Engineer\",\n  \"years_experience_required\": 5\n}\n```",
+    "parsed_extraction": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "input_tokens": 94,
+    "output_tokens": 34,
+    "cost_usd": 3.45e-05,
+    "latency_s": 1.3484039830000256,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nAcme Corp is hiring a Senior Software Engineer to join our platform team. The ideal candidate has 5+ years of backend development experience and strong skills in Python and distributed systems.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5, \"notes\": \"clean — clear company + role + years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company, role, and years of experience required match the original job posting and the official golden reference. There is no fabricated information.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company, role, and years of experience required match the original job posting and the official golden reference. There is no fabricated information.\"\n}\n```",
+    "judge_input_tokens": 388,
+    "judge_output_tokens": 52,
+    "judge_cost_usd": 0.00149,
+    "judge_latency_s": 1.39411230099995,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j02",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Northwind Ltd.\",\n  \"role\": \"Data Analyst\",\n  \"years_experience_required\": 2\n}\n```",
+    "parsed_extraction": {
+      "company": "Northwind Ltd.",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "input_tokens": 94,
+    "output_tokens": 33,
+    "cost_usd": 3.39e-05,
+    "latency_s": 1.5313969170001656,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": false,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 2,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe're looking for a Data Analyst at Northwind Ltd. Reporting to the Head of Analytics, you'll work with SQL, dashboards, and stakeholder requests. 2 years minimum experience preferred.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2, \"notes\": \"clean — preferred used but still a stated minimum\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Northwind Ltd.\", \"role\": \"Data Analyst\", \"years_experience_required\": 2}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name 'Northwind Ltd.' matches the original job posting, the role 'Data Analyst' is accurately extracted, and the years of experience required is correctly identified as 2, which aligns with the preferred minimum stated in the job posting.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name 'Northwind Ltd.' matches the original job posting, the role 'Data Analyst' is accurately extracted, and the years of experience required is correctly identified as 2, which aligns with the preferred minimum stated in the job posting.\"\n}\n```",
+    "judge_input_tokens": 387,
+    "judge_output_tokens": 74,
+    "judge_cost_usd": 0.0017075,
+    "judge_latency_s": 1.6816165940003884,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j03",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Globex International\",\n  \"role\": \"Product Manager - Growth\",\n  \"years_experience_required\": 4\n}\n```",
+    "parsed_extraction": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "input_tokens": 99,
+    "output_tokens": 35,
+    "cost_usd": 3.5850000000000004e-05,
+    "latency_s": 1.7267018589991494,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nGlobex International seeks a Product Manager - Growth. You'll own activation and onboarding metrics across our consumer apps. We're looking for someone with at least 4 years of product management experience in B2C contexts.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4, \"notes\": \"clean — 'at least 4 years'\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Globex International', the role is accurately extracted as 'Product Manager - Growth', and the years of experience required is correctly noted as 4, matching the original job posting and the golden reference.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Globex International', the role is accurately extracted as 'Product Manager - Growth', and the years of experience required is correctly noted as 4, matching the original job posting and the golden reference.\"\n}",
+    "judge_input_tokens": 396,
+    "judge_output_tokens": 67,
+    "judge_cost_usd": 0.00166,
+    "judge_latency_s": 1.565931657999954,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j04",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Initech\",\n  \"role\": \"Lead DevOps Engineer\",\n  \"years_experience_required\": 6\n}\n```",
+    "parsed_extraction": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "input_tokens": 100,
+    "output_tokens": 34,
+    "cost_usd": 3.54e-05,
+    "latency_s": 1.3981168219997926,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nJoin Initech as a Lead DevOps Engineer. We need a builder, not a maintainer. Around 6 years of hands-on infrastructure work expected, ideally with AWS, Terraform, and modern CI/CD.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6, \"notes\": \"slightly fuzzy — 'around 6 years' — accept 6\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, matching the golden reference and the original job posting's description of 'around 6 years'.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Initech', the role is accurately extracted as 'Lead DevOps Engineer', and the years of experience required is correctly interpreted as 6, matching the golden reference and the original job posting's description of 'around 6 years'.\"\n}\n```",
+    "judge_input_tokens": 400,
+    "judge_output_tokens": 79,
+    "judge_cost_usd": 0.00179,
+    "judge_latency_s": 1.8678531410000687,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j05",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Hooli\",\n  \"role\": \"Junior Frontend Developer\",\n  \"years_experience_required\": 0\n}\n```",
+    "parsed_extraction": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": 0
+    },
+    "input_tokens": 97,
+    "output_tokens": 34,
+    "cost_usd": 3.4949999999999996e-05,
+    "latency_s": 1.7102480019984796,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nHooli is looking for a Junior Frontend Developer. Fresh grads welcome — no prior experience required. We care about curiosity and willingness to learn. JavaScript, React, and CSS fundamentals expected.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0, \"notes\": \"edge — fresh grads OK = 0 years\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, matching the original job posting and the golden reference.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Hooli', the role is accurately extracted as 'Junior Frontend Developer', and the years of experience required is correctly noted as 0, matching the original job posting and the golden reference.\"\n}",
+    "judge_input_tokens": 392,
+    "judge_output_tokens": 66,
+    "judge_cost_usd": 0.00164,
+    "judge_latency_s": 1.6532343399999263,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j06",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Pied Piper Inc.\",\n  \"role\": \"Senior ML Engineer\",\n  \"years_experience_required\": 7\n}\n```",
+    "parsed_extraction": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "input_tokens": 101,
+    "output_tokens": 35,
+    "cost_usd": 3.615e-05,
+    "latency_s": 1.6524777220001852,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nPied Piper Inc. has an opening for a Senior ML Engineer. Compression algorithms background a plus. We typically look for 7+ years in production ML and distributed systems, but exceptional candidates with less are welcome.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7, \"notes\": \"fuzzy — '7+ years' typically taken as 7; exceptional candidates clause is colour text\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is accurately identified as 'Pied Piper Inc.', the role is correctly extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is accurately identified as 'Pied Piper Inc.', the role is correctly extracted as 'Senior ML Engineer', and the years of experience required is correctly interpreted as 7, aligning with the golden reference.\"\n}\n```",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 67,
+    "judge_cost_usd": 0.0016925,
+    "judge_latency_s": 1.6350990129999445,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j07",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Soylent Industries\",\n  \"role\": \"Engineering Manager\",\n  \"years_experience_required\": 3\n}\n```",
+    "parsed_extraction": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "input_tokens": 98,
+    "output_tokens": 33,
+    "cost_usd": 3.45e-05,
+    "latency_s": 1.516153395999936,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nWe want a builder. Soylent Industries is growing fast. The role is Engineering Manager. About three years leading engineering teams, plus a solid IC background before that. Apply if you've shipped real products.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3, \"notes\": \"spelled-out number — 'about three years' → 3\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the golden reference and the original job posting.",
+    "judge_raw_response": "{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Soylent Industries', the role is accurately extracted as 'Engineering Manager', and the years of experience required is correctly interpreted as 3 years, matching the golden reference and the original job posting.\"\n}",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 66,
+    "judge_cost_usd": 0.0016475,
+    "judge_latency_s": 1.6968969300000936,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j08",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Wonka Confectionery Ltd.\",\n  \"role\": \"Senior UX Researcher\",\n  \"years_experience_required\": 5\n}\n```",
+    "parsed_extraction": {
+      "company": "Wonka Confectionery Ltd.",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "input_tokens": 92,
+    "output_tokens": 38,
+    "cost_usd": 3.66e-05,
+    "latency_s": 1.5507068769984471,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": false,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 2,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nSenior UX Researcher at Wonka Confectionery Ltd. You'll design and run user studies for our digital storefront. Five years of UX research experience or equivalent portfolio required.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5, \"notes\": \"clean — 'five years' → 5\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Wonka Confectionery Ltd.\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company name, role, and years of experience required match the original job posting and the official golden reference. The years of experience is correctly extracted as 5, matching the 'five years' mentioned in the job posting.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company name, role, and years of experience required match the original job posting and the official golden reference. The years of experience is correctly extracted as 5, matching the 'five years' mentioned in the job posting.\"\n}\n```",
+    "judge_input_tokens": 395,
+    "judge_output_tokens": 70,
+    "judge_cost_usd": 0.0016875,
+    "judge_latency_s": 1.5984162429999742,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j09",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "To extract the required information from the job posting, let's break it down step by step:\n\n1. **Identify the Company**: The company name is \"Stark Industries\".\n2. **Identify the Role**: The role mentioned is \"Cybersecurity Analyst\".\n3. **Identify the Years of Experience Required**: The posting states \"Three to five years in a SOC environment or equivalent\". This indicates a minimum experience of 3 years and a maximum of 5 years. Since we are only interested in the minimum experience, we will extract 3 as the value.\n\nNow, we can format this information into a JSON object:\n\n```json\n{\n  \"company\": \"Stark Industries\",\n  \"role\": \"Cybersecurity Analyst\",\n  \"years_experience_required\": 3\n}\n```",
+    "parsed_extraction": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "input_tokens": 97,
+    "output_tokens": 160,
+    "cost_usd": 0.00011055,
+    "latency_s": 3.2466293689994927,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nStark Industries: Cybersecurity Analyst (mid-level). Three to five years in a SOC environment or equivalent. Familiarity with SIEM tools, incident response runbooks, and basic threat modelling.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3, \"notes\": \"range 3-5 — take the minimum, 3. Accept 3 or 'between 3 and 5'.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly interpreted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Stark Industries', the role is accurately extracted as 'Cybersecurity Analyst', and the years of experience required is correctly interpreted as 3, which aligns with the minimum of the specified range in the job posting and the golden reference.\"\n}\n```",
+    "judge_input_tokens": 409,
+    "judge_output_tokens": 78,
+    "judge_cost_usd": 0.0018025,
+    "judge_latency_s": 1.7700327359998482,
+    "judge_attempts": 1,
+    "judge_error": null
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j10",
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Think step by step before answering.\n\nExtract company, role, and years_experience_required (minimum experience as an integer, or null if unspecified) from the job posting and return them as a JSON object.\n\nJob posting:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact.\n\nReturn the final extraction as JSON."
+      }
+    ],
+    "raw_response": "```json\n{\n  \"company\": \"Cyberdyne Systems\",\n  \"role\": \"AI/ML Research Scientist\",\n  \"years_experience_required\": null\n}\n```",
+    "parsed_extraction": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "input_tokens": 104,
+    "output_tokens": 36,
+    "cost_usd": 3.7199999999999996e-05,
+    "latency_s": 1.617457132000709,
+    "attempts": 1,
+    "retries": 0,
+    "finish_reason": "stop",
+    "error": null,
+    "parse_success": true,
+    "field_matches": {
+      "company": true,
+      "role": true,
+      "years_experience_required": true
+    },
+    "accuracy": 3,
+    "judge_model": "gpt-4o",
+    "judge_temperature": 0.0,
+    "judge_rubric_version": "v1",
+    "judge_messages": [
+      {
+        "role": "system",
+        "content": "\nYou are a strict and fair evaluator of structured information\nextraction from job postings.\n\nTASK:\nEvaluate the candidate extraction against the original job\nposting and the official golden reference.\n\nEvaluate these three fields:\n- company\n- role\n- years_experience_required\n\nRUBRIC:\n\n19-25:\nAll three fields are correct.\n\n13-18:\nTwo fields are correct and no information has been fabricated.\n\n7-12:\nOne field is correct, or the extraction fabricates information.\n\n1-6:\nNo fields are correct, or the extraction is unusable.\n\nEVALUATION RULES:\n\n- Use the original job posting and golden reference.\n- Ignore surrounding whitespace and differences in letter case.\n- Recognise equivalent representations of experience values.\n- Distinguish zero experience from unspecified experience.\n- Penalise fabricated information.\n- Do not reward unnecessary length.\n- Do not prefer any prompting strategy.\n- Do not invent facts.\n\nReturn only one valid JSON object with exactly these fields:\n\n{\n    \"score\": 25,\n    \"justification\": \"Brief evidence-based explanation.\"\n}\n\nThe score must be an integer between 1 and 25.\n\nThe example score above describes the output format only.\nChoose the actual score based on the supplied evidence.\n"
+      },
+      {
+        "role": "user",
+        "content": "ORIGINAL JOB POSTING:\nCyberdyne Systems is hiring. Role: AI/ML Research Scientist. PhD preferred but not required. Strong publication record in deep learning or reinforcement learning. We don't list a specific years requirement — we hire on demonstrated impact.\n\nOFFICIAL GOLDEN REFERENCE:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null, \"notes\": \"edge — no years stated. Correct answer: null. Penalise if model fabricates a number.\"}\n\nCANDIDATE EXTRACTION:\n{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null}\n\nEvaluate the extraction using the supplied rubric."
+      }
+    ],
+    "llm_judge_score": 25,
+    "llm_judge_score_4": 4,
+    "judge_justification": "All three fields are correct. The company is correctly identified as 'Cyberdyne Systems', the role is accurately extracted as 'AI/ML Research Scientist', and the years of experience required is correctly noted as null, aligning with the job posting's statement that no specific years requirement is listed.",
+    "judge_raw_response": "```json\n{\n    \"score\": 25,\n    \"justification\": \"All three fields are correct. The company is correctly identified as 'Cyberdyne Systems', the role is accurately extracted as 'AI/ML Research Scientist', and the years of experience required is correctly noted as null, aligning with the job posting's statement that no specific years requirement is listed.\"\n}\n```",
+    "judge_input_tokens": 414,
+    "judge_output_tokens": 77,
+    "judge_cost_usd": 0.001805,
+    "judge_latency_s": 1.5529051569997137,
+    "judge_attempts": 1,
+    "judge_error": null
+  }
+]

@@ -1,0 +1,11 @@
+# ============================================================
+# GRADED MINI PROJECT 1 - PROMPT LAB
+#
+# Python dependencies from the instructor's official
+# MP1 requirements file.
+# ============================================================
+
+openai>=1.30.0
+httpx>=0.27.0
+pandas>=2.0.0
+tabulate>=0.9.0
